@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Reminder</title>
+    <style>
+        /* Simple toast styling */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 16px;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Birthday Reminder System</h2>
+
+    <div id="toast"></div>
+
+    <script>
+        // List of students with DOB (YYYY-MM-DD)
+        const students = [
+            { name: "Rahul", dob: "2002-11-28" },
+            { name: "Sneha", dob: "2003-01-15" },
+            { name: "Amit",  dob: "2002-11-28" },
+            { name: "Kiran", dob: "2004-05-09" }
+        ];
+
+        // Toast function
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "show";
+
+            setTimeout(() => {
+                toast.className = toast.className.replace("show", "");
+            }, 3000);
+        }
+
+        // Check today's birthdays
+        function checkBirthdays() {
+            const today = new Date();
+            const todayMonth = today.getMonth() + 1; // (0–11)
+            const todayDay = today.getDate();
+
+            students.forEach(student => {
+                const dob = new Date(student.dob);
+                const dobMonth = dob.getMonth() + 1;
+                const dobDay = dob.getDate();
+
+                if (dobMonth === todayMonth && dobDay === todayDay) {
+                    showToast(`🎉 Today is ${student.name}'s Birthday!`);
+                }
+            });
+        }
+
+        // Run on page load
+        checkBirthdays();
+    </script>
+</body>
+</html>
